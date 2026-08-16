@@ -1,0 +1,29 @@
+---
+description: Medallion pipeline coding standards for the e-commerce Databricks exercise
+alwaysApply: true
+---
+
+# Medallion Pipeline Rules
+
+## Architecture boundaries
+- **Bronze:** preserve data as raw as practical; explicit schemas; ingestion metadata; no business cleansing or silent row drops.
+- **Silver:** validation and quality enrichment only; flag failures; never delete bad records to “fix” quality.
+- **Gold:** business-ready aggregates from the documented trusted subset only.
+- Data-quality failures must be **observable** (flags, metrics, logs)—not silent.
+
+## Code quality
+- Prefer clean, readable Python; explicit, understandable PySpark transformations; consistently formatted SQL.
+- Avoid unnecessary abstractions and unnecessary dependencies.
+- Centralize configuration; do not hardcode environment-specific paths.
+- Functions should have a single clear responsibility.
+- Include useful logging and explicit error handling.
+- Keep code testable (small pure helpers; injectable Spark session/paths where practical).
+
+## Change discipline
+- Do not modify unrelated files.
+- Before changing existing code: inspect it and explain the proposed change.
+- Prefer small incremental changes.
+- When a requirement is ambiguous: identify the ambiguity before implementing; document the assumption.
+- Maintain docs (`requirements-analysis.md`, `design-notes.md`, `data-model.md`, etc.) when implementation decisions change.
+- Never claim code has been tested unless it was actually run.
+- Before considering work complete: review generated code against assignment requirements and acceptance criteria.
